@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasure Hunt</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p class="error" id="error" hidden></p>
+
+    <section class="card" id="name-card" hidden>
+      <h2>Room <span id="name-code" class="code"></span></h2>
+      <form id="name-form" class="stack">
+        <label>Your name
+          <input id="name" maxlength="20" autocomplete="nickname" required>
+        </label>
+        <button type="submit">Join hunt</button>
+      </form>
+    </section>
+
+    <section class="card" id="waiting" hidden>
+      <h2>You're in, <span id="wait-name"></span>!</h2>
+      <p>Waiting for the host to start the hunt…</p>
+    </section>
+
+    <section class="card" id="reveal" hidden>
+      <p class="pill ok">Correct!</p>
+      <h2 id="reveal-answer"></h2>
+      <button id="continue" type="button">Next clue →</button>
+    </section>
+
+    <section class="card" id="clue" hidden>
+      <p class="muted" id="progress"></p>
+      <p class="clue-text" id="clue-text"></p>
+      <form id="answer-form" class="stack">
+        <input id="guess" placeholder="Your answer" autocomplete="off" autocapitalize="none" required>
+        <button type="submit">Submit answer</button>
+        <p class="error" id="wrong" hidden>Not quite, try again.</p>
+      </form>
+    </section>
+
+    <section class="card" id="done" hidden>
+      <h2 id="done-title"></h2>
+      <p id="done-text"></p>
+    </section>
+
+    <section class="card" id="solved-card" hidden>
+      <h3>Solved so far</h3>
+      <ul id="solved" class="solved"></ul>
+    </section>
+  </main>
+  <script src="/common.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>

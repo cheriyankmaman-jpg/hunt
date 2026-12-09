@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasure Hunt</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Treasure Hunt</h1>
+
+    <section class="card" id="join-card">
+      <h2>Join a hunt</h2>
+      <p class="muted">Scan the QR code shown by the host, or type the room code.</p>
+      <form id="join-form" class="stack">
+        <label>Room code
+          <input id="join-code" name="code" autocomplete="off" autocapitalize="characters" maxlength="6" required>
+        </label>
+        <button type="submit">Join</button>
+      </form>
+    </section>
+
+    <section class="card" id="create-card">
+      <h2>Host a hunt</h2>
+      <p class="muted">Write every clue and its answer before you create the room. Players see clue 1 when you start.</p>
+      <form id="create-form" class="stack">
+        <ol id="levels" class="levels"></ol>
+        <button type="button" id="add-level" class="secondary">+ Add clue</button>
+        <p class="error" id="create-error" hidden></p>
+        <button type="submit">Create room</button>
+      </form>
+    </section>
+  </main>
+  <script src="/common.js"></script>
+  <script src="/home.js"></script>
+</body>
+</html>

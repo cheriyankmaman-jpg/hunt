@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host · Treasure Hunt</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <p class="error" id="error" hidden></p>
+
+    <section class="card" id="lobby" hidden>
+      <h2>Room <span id="room-code" class="code"></span></h2>
+      <p class="muted">Players scan this code with their phone camera, or enter the room code on the home page.</p>
+      <img id="qr" class="qr" alt="QR code to join the hunt">
+      <p class="join-url"><a id="join-link" href="#" target="_blank" rel="noopener"></a></p>
+      <h3 id="count">0 players</h3>
+      <ul id="lobby-players" class="players"></ul>
+      <button id="start" type="button">Start hunt</button>
+    </section>
+
+    <section class="card" id="live" hidden>
+      <div class="row">
+        <h2>Hunt <span id="live-code" class="code"></span></h2>
+        <span class="pill" id="status"></span>
+      </div>
+      <h3>Leaderboard</h3>
+      <table class="board">
+        <thead><tr><th>#</th><th>Player</th><th>Progress</th></tr></thead>
+        <tbody id="board"></tbody>
+      </table>
+      <button id="end" type="button" class="danger">End hunt</button>
+    </section>
+
+    <details class="card" id="key" hidden>
+      <summary>Answer key (only you can see this)</summary>
+      <ol id="answers" class="answers"></ol>
+    </details>
+  </main>
+  <script src="/common.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>
